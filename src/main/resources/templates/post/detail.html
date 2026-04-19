@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>상세보기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container detail-container">
+    <div class="detail-box">
+        <div class="detail-header">
+            <h1 class="detail-title" th:text="${post.title}">제목</h1>
+            <p class="post-date" th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">작성일</p>
+        </div>
+
+        <div class="detail-image-wrap" th:if="${post.storedFileName != null}">
+            <img th:src="@{'/post/images/' + ${post.storedFileName}}" alt="image" class="detail-image">
+        </div>
+
+        <div class="detail-content">
+            <p th:text="${post.content}">내용</p>
+        </div>
+
+        <div class="button-group">
+            <a href="/post/list" class="btn btn-secondary">목록으로</a>
+            <a th:href="@{'/post/download/' + ${post.id}}" class="btn">다운로드</a>
+            <a href="/post/write" class="btn btn-light">글쓰기</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

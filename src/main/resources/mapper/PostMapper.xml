@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.soft.file.post.PostMapper">
+
+    <insert id="insertPost" parameterType="kr.soft.file.post.PostDto" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO post
+        (
+        title,
+        content,
+        original_file_name,
+        stored_file_name
+        )
+        VALUES
+        (
+        #{title},
+        #{content},
+        #{originalFileName},
+        #{storedFileName}
+        )
+    </insert>
+
+    <select id="findAll" resultType="kr.soft.file.post.PostDto">
+        SELECT
+        id,
+        title,
+        content,
+        original_file_name AS originalFileName,
+        stored_file_name AS storedFileName,
+        created_at AS createdAt
+        FROM post
+        ORDER BY id DESC
+    </select>
+
+    <select id="findById" parameterType="long" resultType="kr.soft.file.post.PostDto">
+        SELECT
+        id,
+        title,
+        content,
+        original_file_name AS originalFileName,
+        stored_file_name AS storedFileName,
+        created_at AS createdAt
+        FROM post
+        WHERE id = #{id}
+    </select>
+
+</mapper>
